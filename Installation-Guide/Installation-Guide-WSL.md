@@ -89,20 +89,21 @@ vcs import src --skip-existing --input src/Universal_Robots_ROS2_Driver/Universa
 rosdep update
 rosdep install --ignore-src --from-paths src -y -r
 ```
+2. Make sure your laptop is connected in the same network as the one of the lab (CL-Lab). 
 
-2. Replace `{{SERVER_IP_REPLACE}}` of the file `cocobots_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` If you don't know the host IP, check it with:
+3. Replace `{{SERVER_IP_REPLACE}}` of the file `cocobots_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` If you don't know the host IP, check it with:
 ```
 ifconfig
 ```
 
-3. build the new packages and source the environment:
+4. build the new packages and source the environment:
 ```
 cd ~/cocobots_ws
 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
 ```
 
-4. Install the moveit package and dependencies:
+5. Install the moveit package and dependencies:
 ```
 sudo apt-get install ros-foxy-moveit ros-foxy-warehouse-ros-mongo
 ``` 
