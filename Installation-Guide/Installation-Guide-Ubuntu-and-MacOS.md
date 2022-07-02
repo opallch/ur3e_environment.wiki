@@ -112,4 +112,4 @@ source install/setup.bash
 sudo apt-get install ros-foxy-moveit ros-foxy-warehouse-ros-mongo
 ``` 
 
-Take a look at [Getting Started with the Real UR](https://github.com/opallch/ur3e_environment/wiki/Getting-Started-with-the Real-UR) to start manipulating the UR from ROS2.
+Take a look at [Getting Started with the Real UR](https://github.com/opallch/ur3e_environment/wiki/Getting-Started-with-the-Real-UR) to start manipulating the UR from ROS2.

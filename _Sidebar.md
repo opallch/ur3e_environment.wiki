@@ -8,6 +8,6 @@
 
 * [Using Webots Environment](https://github.com/opallch/ur3e_environment/wiki/Using-Webots-Environment)
 
-* [Getting Started with the real UR](https://github.com/opallch/ur3e_environment/wiki/Getting-Started-with-the Real-UR)
+* [Getting Started with the real UR](https://github.com/opallch/ur3e_environment/wiki/Getting-Started-with-the-Real-UR)
     * [without MoveIt](https://github.com/opallch/ur3e_environment/wiki/without-MoveIt)
     * [with MoveIt](https://github.com/opallch/ur3e_environment/wiki/with-MoveIt)
