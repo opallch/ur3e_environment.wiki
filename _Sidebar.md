@@ -1,4 +1,4 @@
-[Homepage](https://github.com/opallch/ur3e_environment/wiki/Home)
+[Home](https://github.com/opallch/ur3e_environment/wiki/Home)
 
 * [Installation Guide](https://github.com/opallch/ur3e_environment/wiki/Installation-Guide)
     * [System Requirements](https://github.com/opallch/ur3e_environment/wiki/System-Requirements)
