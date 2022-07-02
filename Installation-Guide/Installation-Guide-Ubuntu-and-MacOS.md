@@ -14,9 +14,10 @@ These tools will be installed in step 3. Ignore it if they are already installed
 ### Set Up Docker containing ROS2 & Webots
 After completing this section, you are able to run ROS2 and Webots in a docker container.
 
-1. Open a terminal, navigate in the 'home' directory, and create a folder in which you will save the dockerfiles, eg "ur3e_utilities".
+1. Open a terminal, create a folder in which you will save the dockerfiles, e.g. `ur3e_utilities`.
 ```
-mkdir -p ur3e_utilities
+cd ~
+mkdir ur3e_utilities
 chown -R $USER:$USER /home/$USER/ur3e_utilities
 cd ur3e_utilities
 ```
@@ -24,7 +25,7 @@ cd ur3e_utilities
 ```
 git clone https://github.com/ccbts/084_ccbts_utils.git
 ```
-3. Install the dependencies (skip this step if the dependencies were already installed)
+3. Install the dependencies (skip this step if the dependencies have already been installed)
 * For Ubuntu with GPU:
   ```
   chmod +x ./084_ccbts_utils/webots_ros2/setup_project_ubuntu_gpu.sh;
@@ -74,16 +75,20 @@ After completing this section, you are able to launch the webots simulation in t
 
 1. Clone [this repository](https://github.com/opallch/ur3e_environment.git):
 ```
-cd ~/cocobots_ws/src/;
+cd ~/cocobots_ws/src/
 git clone https://github.com/opallch/ur3e_environment.git
 ```
-2. Build the cloned package (remember to source everytime you open a new terminal!) and source the environment:
+2. Build the cloned package:
 ```
 cd ..
 colcon build
+
+```
+3. Source the environment (remember to source everytime you open a new terminal!):
+```
 source install/local_setup.bash
 ```
-3. Add python path:
+4. Add python path:
 ```
 export PYTHONPATH=${PYTHONPATH}:/home/${USER}/cocobots_ws/install/ur3e_environment/lib/python3.8/site-packages
 ```
@@ -102,7 +107,10 @@ rosdep update
 rosdep install --ignore-src --from-paths src -y -r
 ```
 
-2. Replace `{{SERVER_IP_REPLACE}}` of the file `cocobots_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` with your host IP 
+2. Replace `{{SERVER_IP_REPLACE}}` of the file `cocobots_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` with your host IP . If you don't know the host IP, check it with:
+```
+ifconfig
+```
 
 3. build the new packages and source the environment:
 ```
@@ -113,7 +121,6 @@ source install/setup.bash
 
 4. Install the moveit package and dependencies:
 ```
-cd ~/cocobots_ws # necessary?
 sudo apt-get install ros-foxy-moveit ros-foxy-warehouse-ros-mongo
 ``` 
 
