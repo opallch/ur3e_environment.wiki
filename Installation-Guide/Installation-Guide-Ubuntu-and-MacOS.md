@@ -2,7 +2,7 @@ A ROS2 Foxy (docker) setup with all the required dependencies for this project (
 
 ### Prerequisites
 
-These tools will be installed in step 3. Ignore it if they are already installed 
+These tools will be installed in step 3. Ignore it if they are already installed:
 
 * [docker](https://docs.docker.com/engine/install/ubuntu/) (and make sure is running)
 * [docker-compose](https://docs.docker.com/compose/install/)
@@ -12,7 +12,7 @@ These tools will be installed in step 3. Ignore it if they are already installed
     * For Mac: e.g. [XQuartz](https://www.xquartz.org/). To install and configure it, follow this [tutorial](https://affolter.net/running-a-docker-container-with-gui-on-mac-os/)
   
 ### Set Up Docker containing ROS2 & Webots
-- After completing this section, you are able to run ROS2 and Webots in a docker container.
+After completing this section, you are able to run ROS2 and Webots in a docker container.
 
 1. Open a terminal, navigate in the 'home' directory, and create a folder in which you will save the dockerfiles, eg "ur3e_utilities".
 ```
@@ -57,7 +57,7 @@ newgrp docker
   ```
 6. Start the XServer:
 * For Ubuntu: `xhost +local:*` or `xhost +local:docker` (for docker) on Terminal
-* For Mac: e.g. [XQuartz](https://www.xquartz.org/). To install and configure it, follow this [tutorial](https://affolter.net/running-a-docker-container-with-gui-on-mac-os/) 
+* For Mac: e.g. [XQuartz](https://www.xquartz.org/). To install and configure it, follow this [tutorial](https://affolter.net/running-a-docker-container-with-gui-on-mac-os/). 
 
 7. Run the docker (May need `sudo`):
 * With GPU:
@@ -69,29 +69,31 @@ newgrp docker
   docker run --rm -it --user=root -e DISPLAY -e TERM   -e QT_X11_NO_MITSHM=1  -v /tmp/.X11-unix:/tmp/.X11-unix   -v /etc/localtime:/etc/localtime:ro  -p 50001-50003:50001-50003 ros2_webots
   ```
 
-### Set Up Webots Environment
-- After completing this section, you are able to launch the webots simulation in the docker container.
+### Set Up Webots Environment Inside the Docker
+After completing this section, you are able to launch the webots simulation in the docker container.
 
-1. Inside the docker, run the following (remember to source everytime you open a new terminal!):
+1. Clone [this repository](https://github.com/opallch/ur3e_environment.git):
 ```
 cd ~/cocobots_ws/src/;
 git clone https://github.com/opallch/ur3e_environment.git
 ```
+2. Build the cloned package (remember to source everytime you open a new terminal!) and source the environment:
 ```
-cd ..;
-colcon build;
-source install/local_setup.bash;
+cd ..
+colcon build
+source install/local_setup.bash
 ```
+3. Add python path:
 ```
 export PYTHONPATH=${PYTHONPATH}:/home/${USER}/cocobots_ws/install/ur3e_environment/lib/python3.8/site-packages
 ```
 
-- To launch the simulation, check [here](https://github.com/opallch/ur3e_environment/wiki/Using-Webots-Environment).
+To launch the simulation, see [here](https://github.com/opallch/ur3e_environment/wiki/Using-Webots-Environment).
 
 ### Set Up UR Driver & MoveIt
-- After completing this section, you are able manipulate the Universal Robot arm from ROS2 in the docker container.
+After completing this section, you are able to manipulate the Universal Robot arm from ROS2 in the docker container.
 
-1. Install the UR driver and dependenies in the `cocobots_ws` directory in the docker:
+1. Install the UR driver and dependenies in the docker:
 ```
 cd ~/cocobots_ws
 git clone -b foxy https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git src/Universal_Robots_ROS2_Driver
@@ -100,15 +102,18 @@ rosdep update
 rosdep install --ignore-src --from-paths src -y -r
 ```
 
-2. Replace `{{SERVER_IP_REPLACE}}` of the file `cocobots_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` with your host IP and run:
+2. Replace `{{SERVER_IP_REPLACE}}` of the file `cocobots_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` with your host IP 
+
+3. build the new packages and source the environment:
 ```
 cd ~/cocobots_ws
 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
 ```
 
-3. Install the moveit package and dependencies in the `cocobots_ws` directory in the docker:
+4. Install the moveit package and dependencies:
 ```
+cd ~/cocobots_ws # necessary?
 sudo apt-get install ros-foxy-moveit ros-foxy-warehouse-ros-mongo
 ``` 
 
