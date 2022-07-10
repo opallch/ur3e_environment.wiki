@@ -1,3 +1,5 @@
+**NOTE:** This page shows you how to manipulate the real UR. If you do not have the access to the real UR at the moment, you may also work only with the rviz simluation by using the [Fake Hardware Option](https://github.com/opallch/ur3e_environment/wiki/Fake-Hardware).
+
 1. Make sure you have started the X-Server. If not:
 * For Ubuntu: `xhost +local:*` or `xhost +local:docker` (for docker) on Terminal
 * For Mac: e.g. [XQuartz](https://www.xquartz.org/). To install and configure it, follow this [tutorial](https://affolter.net/running-a-docker-container-with-gui-on-mac-os/)
