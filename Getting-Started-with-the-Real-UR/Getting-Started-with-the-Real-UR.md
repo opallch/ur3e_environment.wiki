@@ -13,15 +13,17 @@ docker start -i <container-id>
 ```
 - If you don't know how to get the container id, please check out [Docker Tips](https://github.com/opallch/ur3e_environment/wiki/Docker-Tips).
 
-4. Run the launch file that starts the robot driver and the controllers (on WSL or in Docker for Ubuntu & MacOS):
-```
-ros2 launch ur_bringup ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.0.4 launch_rviz:=true reverse_ip:=<your IP address> limited:=true
-```
+4. Replace `{{SERVER_IP_REPLACE}}` of the file `cocobot_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` with `"<your host IP>"`.
 - If you don't know your IP-address, you can check it with:
 ```
 ifconfig
 ```
 
-5. On the UR, run the external control program. 
+5. Run the launch file that starts the robot driver and the controllers (on WSL or in Docker for Ubuntu & MacOS):
+```
+ros2 launch ur_bringup ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.0.4 launch_rviz:=true reverse_ip:=<your IP address> limited:=true
+```
 
-6. Now you can manipulate the UR [with](https://github.com/opallch/ur3e_environment/wiki/with-MoveIt) or [without](https://github.com/opallch/ur3e_environment/wiki/without-MoveIt) MoveIt.
+6. On the UR, run the external control program. 
+
+7. Now you can manipulate the UR [with](https://github.com/opallch/ur3e_environment/wiki/with-MoveIt) or [without](https://github.com/opallch/ur3e_environment/wiki/without-MoveIt) MoveIt.
