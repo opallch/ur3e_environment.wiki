@@ -13,7 +13,7 @@ docker start -i <container-id>
 ```
 - If you don't know how to get the container id, please check out [Docker Tips](https://github.com/opallch/ur3e_environment/wiki/Docker-Tips).
 
-4. Replace `{{SERVER_IP_REPLACE}}` of the file `cocobot_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` with `"<your host IP>"`.
+4. Make sure you have replaced `{{SERVER_IP_REPLACE}}` of the file `cocobot_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` with `"<your host IP>"`.
 - If you don't know your IP-address, you can check it with:
 ```
 ifconfig
